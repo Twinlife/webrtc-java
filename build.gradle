@@ -3,15 +3,14 @@ plugins {
 }
 
 android {
-    compileSdkVersion libs.versions.compile.sdk.version.get()
+    compileSdk libs.versions.compile.sdk.version.get() as int
     namespace = 'org.webrtc'
 
     buildFeatures {
         buildConfig = true
     }
     defaultConfig {
-        minSdkVersion libs.versions.min.sdk.version.get() as int
-        targetSdkVersion libs.versions.target.sdk.version.get() as int
+        minSdk libs.versions.min.sdk.version.get() as int
     }
 
     compileOptions {

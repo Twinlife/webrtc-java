@@ -1,4 +1,4 @@
-## WebRTC 144.3 (2026/02/16)
+## WebRTC 144.4 (2026/10/27)
 
 WebRTC library for Android starting at SDK 21.  This library also provides SQLcipher and Java support for libwebsockets.
 Sources used to build this library are available in:
@@ -10,13 +10,13 @@ Sources used to build this library are available in:
 ## References used to build
 
 ```
-   webrtc-library:                        e7164e663e34361ece9dbeb0fb443b986e39cbdb
+   webrtc-library:                        fd3b0ff45441c3b5268d1f5861bd4ed44e91a5ea
     build:                                1bd2ee1a985e60cd0ea2d44502d3b3d8e1d7456d
     buildtools:                           aec4f3c79e5af648386819cbe7f6e67206385ece
     testing:                              9b3d3d6543ec7bd1d15fbb60da594103d2720ac7
     tools:                                8993ecb8d92d9571c0f78e22a90b71783fe696d8
-    third_party:                          e7164e663e34361ece9dbeb0fb443b986e39cbdb
+    third_party:                          a3b630c291f1cf3b711687b1c4be322d3015512e
     twinlife:                        
-     libwebsockets:                       56e73f79c6949909d86efbf2a62b8fd3d467a15b
+     libwebsockets:                       eb1568b696c348d0c825896ebe8745ec013915d9
      sqlcipher:                           9d5ffae4fad036bb3706ef34b88e3019dcd3a326
 ```
