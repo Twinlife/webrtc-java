@@ -18,12 +18,12 @@ public class RtpReceiver {
   /** Java wrapper for a C++ RtpReceiverObserverInterface*/
   public interface Observer {
     // Called when the first audio or video packet is received.
-    @CalledByNative("Observer")
+    @CalledByNative
     void onFirstPacketReceived(MediaStreamTrack.MediaType media_type);
     // Called when the first audio or video packet is received after
     // receptiveness changed.
     // TODO: crbug.com/40821064 - remove default implementation.
-    @CalledByNative("Observer")
+    @CalledByNative
     default void onFirstPacketReceivedAfterReceptiveChange(
             MediaStreamTrack.MediaType media_type) {}
   }

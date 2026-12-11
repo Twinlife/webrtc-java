@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The library manifest leaves this permission to the application: without it the
+         test process cannot create a socket and no ICE candidate is gathered. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

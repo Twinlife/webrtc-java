@@ -11,6 +11,8 @@ android {
     }
     defaultConfig {
         minSdk libs.versions.min.sdk.version.get() as int
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -36,4 +38,12 @@ android {
 dependencies {
     api fileTree(include: ['*.jar'], dir: 'libs')
     implementation libs.androidx.annotation
+
+    // Smoke tests of the native library, to run on a device before delivering a new build:
+    // ./gradlew :webrtc-framework:connectedDebugAndroidTest
+    // They use JUnit 4 and not JUnit 6 as the other modules: android-junit5 only runs JUnit 6 tests
+    // on Android 15 and the library must be checked on older devices and on 32-bit ones.
+    androidTestImplementation libs.androidx.test.core
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.test.runner
 }
