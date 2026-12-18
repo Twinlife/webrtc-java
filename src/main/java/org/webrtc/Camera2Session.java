@@ -433,8 +433,14 @@ class Camera2Session implements CameraSession {
 
     surfaceTextureHelper.stopListening();
 
+    // --twinlife 2026-12-07: the camera service can throw a SecurityException when closing (camera access revoked):
+    // catch it so that the other resources are released and the application does not crash.
     if (captureSession != null) {
-      captureSession.close();
+      try {
+        captureSession.close();
+      } catch (RuntimeException e) {
+        Logging.e(TAG, "Failed to close capture session", e);
+      }
       captureSession = null;
     }
     if (surface != null) {
@@ -442,7 +448,11 @@ class Camera2Session implements CameraSession {
       surface = null;
     }
     if (cameraDevice != null) {
-      cameraDevice.close();
+      try {
+        cameraDevice.close();
+      } catch (RuntimeException e) {
+        Logging.e(TAG, "Failed to close camera device", e);
+      }
       cameraDevice = null;
     }
 
